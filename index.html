@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2026 예바 송년회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F5EFE3;--card:#FFFDF8;--ink:#1C2A23;--sub:#6B766F;--line:#E4DAC6;--green:#1F4D3A;--green2:#2E6B52;--gold:#B8892B;--goldbg:#F6E9C8;--red:#B5453A;--redbg:#F8E1DD}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}
+body{padding-bottom:84px}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 24px}
+h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+p{margin:0 0 8px}
+.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.hero{background:var(--green);color:#fff;border:0}
+.hero .sub{color:#CFE0D6}
+.ticket{background:var(--goldbg);border:2px dashed var(--gold);text-align:center}
+.ticket .num{font-size:72px;font-weight:800;line-height:1;color:var(--green);font-variant-numeric:tabular-nums;margin:6px 0}
+.lock{text-align:center;border-style:dashed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.btn:active{background:var(--green2)}
+.btn[disabled]{opacity:.45}
+.btn.gold{background:var(--gold)}
+.btn.line{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.red{background:var(--red)}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
+td .btn.sm{padding:6px 8px;font-size:12px;white-space:nowrap;margin:2px 0}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+input[type=text],input[type=password],textarea,select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.seg{display:flex;background:#EBE3D2;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px 6px;border-radius:9px;font-weight:600;font-size:15px;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.err{background:var(--redbg);color:var(--red);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.ok{background:#DDEDE3;color:var(--green);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.pill{display:inline-block;white-space:nowrap;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#EBE3D2;color:var(--sub)}
+.pill.g{background:#DDEDE3;color:var(--green)}.pill.y{background:var(--goldbg);color:#7A5A14}.pill.r{background:var(--redbg);color:var(--red)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:flex;width:100%;max-width:480px}
+nav button{flex:1;padding:10px 0 12px;font-size:12px;font-weight:600;color:var(--sub);position:relative}
+nav button .ic{display:block;font-size:20px;line-height:1.3}
+nav button.on{color:var(--green)}
+nav button .dot{position:absolute;top:8px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--red)}
+.net{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;font-size:13px;padding:4px;z-index:9}
+/* seat map */
+.map{display:flex;flex-direction:column;gap:8px}
+.tb{display:grid;grid-template-columns:1fr 46px 1fr;gap:6px;align-items:stretch}
+.tb .mid{background:#D9C9A8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#6B5630;font-size:14px}
+.tb .side{display:flex;flex-direction:column;gap:6px}
+.seat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:14px;font-weight:600;min-height:36px;text-align:center}
+.seat small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.seat.me{background:var(--green);color:#fff;border-color:var(--green)}.seat.me small{color:#CFE0D6}
+.seat.vip{background:var(--goldbg);border-color:var(--gold)}
+.seat.empty{border-style:dashed;background:transparent;color:var(--sub);font-weight:400}
+.tb.mine .mid{background:var(--green);color:#fff}
+.dir{text-align:center;font-size:12px;color:var(--sub);padding:2px}
+/* game */
+.grid41{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.grid41 button{aspect-ratio:1;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:16px}
+.grid41 button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.big{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:10px 0}
+.stopbtn{width:200px;height:200px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;background:var(--green);box-shadow:0 6px 0 #143527}
+.stopbtn.run{background:var(--red);box-shadow:0 6px 0 #7E2C24}
+.stopbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #143527}
+.rps{display:flex;gap:10px}
+.rps button{flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 0;font-size:44px}
+.rps button span{display:block;font-size:14px;font-weight:700;margin-top:4px}
+.rps button.on{border-color:var(--green);background:#DDEDE3}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--sub);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
+tr.me td{background:#DDEDE3;font-weight:700}
+.win{position:fixed;inset:0;background:rgba(20,35,28,.92);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.win .box{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.win .em{font-size:80px}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.roll{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translateY(-2px)}50%{transform:translateY(2px)}100%{transform:translateY(-2px)}}
+.msg{white-space:pre-wrap;word-break:break-word}
+.from{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.atabs{display:flex;gap:6px;margin:10px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.atabs button{flex:1;padding:9px 4px;border-radius:10px;background:#EBE3D2;font-weight:700;font-size:14px;color:var(--sub)}
+.atabs button.on{background:var(--green);color:#fff}
+.kpi{display:flex;gap:8px}.kpi div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="net" class="net" hidden>연결이 불안정해요. 다시 연결하는 중…</div>
+<div id="app"><div class="card">불러오는 중…</div></div>
+<nav id="nav" hidden><div class="in" id="navin"></div></nav>
+<div id="overlay"></div>
+<script>
+'use strict';
+/* ===== 설정 ===== */
+const SUPA='https://pqjbsagecbhbcbignbcq.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxamJzYWdlY2JoYmNiaWduYmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MTAyNjksImV4cCI6MjA5NzQ4NjI2OX0.crtI1lZfJZajlarS5QOYmmVQtglq5bt20d6-ZpZ_GHk';
+const RPS=[['✌️','가위'],['✊','바위'],['🖐️','보']];
+const STOP_SHOW_MS=3000;   // 스톱 게임에서 시간이 보이는 구간
+const ROLL_MS=2600;        // 추첨 두구두구 시간
+
+/* ===== 공통 ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)??mem[k]??null}catch(e){return mem[k]??null}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
+async function rpc(fn,args){
+  const r=await fetch(SUPA+'/rest/v1/rpc/party26_'+fn,{method:'POST',
+    headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  if(!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+function deviceId(){let d=store.get('p26_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():'d-'+Date.now()+'-'+Math.random().toString(36).slice(2));store.set('p26_dev',d)}return d}
+const sec=ms=>(ms/1000).toFixed(2);
+let lastHtml='';
+function paint(html){
+  if(html===lastHtml) return;
+  const keep={};let focus=null;
+  document.querySelectorAll('#app input,#app textarea,#app select').forEach(e=>{if(e.id){keep[e.id]=e.value;if(document.activeElement===e)focus=[e.id,e.selectionStart,e.selectionEnd]}});
+  $('app').innerHTML=html;lastHtml=html;
+  for(const id in keep){const e=$(id);if(e&&e.value!==keep[id])e.value=keep[id]}
+  if(focus){const e=$(focus[0]);if(e){e.focus();try{e.setSelectionRange(focus[1],focus[2])}catch(_){}}}
+}
+function netState(ok){$('net').hidden=ok}
+
+/* ===== 참가자 화면 ===== */
+let token=store.get('p26_token');
+let S=null, ui={tab:'home',to:'other',err:'',okmsg:'',busy:false,pick:null,rps:null,stop:null,reveal:null,winSeen:{}};
+let needFull=true, lastSeq=null, prev={};
+const ADMIN=()=>location.hash==='#admin';
+
+function merge(r){
+  S=Object.assign({},S||{},r);
+}
+async function sync(){
+  if(!token||ADMIN()) return;
+  try{
+    const r=await rpc('sync',{p_token:token,p_pv:S&&S.people?S.pv:-1,p_dv:S&&S.draws?S.dv:-1,p_full:needFull});
+    netState(true);
+    if(r.error){ if(r.error==='auth'){token=null;store.del('p26_token');S=null;render()} return }
+    if('sent' in r) needFull=false;
+    const wasReleased=S&&S.released;
+    merge(r);
+    if(S.released&&!wasReleased){needFull=true;if(prev.init)ui.tab='inbox'}
+    react();
+    render();
+  }catch(e){netState(false)}
+}
+function react(){
+  // 새 게임이 열리면 게임 탭으로
+  const rd=S.round;
+  if(prev.init&&rd&&rd.id!==prev.roundId){ui.tab='game';ui.pick=null;ui.rps=null;ui.stop=null}
+  if(prev.init&&rd&&rd.status==='closed'&&prev.roundStatus==='open'&&rd.id===prev.roundId) ui.tab='game';
+  prev.roundId=rd?rd.id:null;prev.roundStatus=rd?rd.status:null;
+  // 새 추첨이 생기면 추첨 탭으로 + 두구두구
+  const draws=S.draws||[];
+  const mx=draws.reduce((m,d)=>Math.max(m,d.seq),0);
+  if(lastSeq===null||!draws.length){lastSeq=mx}
+  else if(mx>lastSeq){
+    const items=draws.filter(d=>d.seq>lastSeq).sort((a,b)=>a.seq-b.seq);
+    lastSeq=mx;ui.tab='draw';ui.reveal={items,t0:Date.now()};
+    setTimeout(()=>{render();const mine=items.filter(d=>d.wid===S.me.id);if(mine.length)showWin(mine)},ROLL_MS+50);
+  }
+  prev.init=true;
+}
+function showWin(items){
+  try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}
+  $('overlay').innerHTML=`<div class="win" data-act="closewin"><div class="box"><div class="em">🎉</div>
+    <h1 style="font-size:34px">당첨!</h1><p style="font-size:20px;margin-top:10px">${items.map(d=>`<b>${esc(d.name)}</b>`).join('<br>')}</p>
+    <p class="sub" style="color:#CFE0D6;margin-top:18px">행운번호 ${S.me.ticket}번 · ${esc(S.me.name)}님<br>앞으로 나와서 받아 가세요!</p>
+    <p style="margin-top:24px;font-size:14px;opacity:.7">화면을 누르면 닫혀요</p></div></div>`;
+}
+
+function vLogin(){
+  return `<div style="padding-top:8vh;text-align:center"><div style="font-size:54px">🥂</div>
+  <h1>2026 예바 송년회</h1><p class="sub">12월 22일(화) · 서면 홍유단</p></div>
+  <div class="card"><label for="nm" style="margin-top:0">이름 (본명)</label>
+  <input id="nm" type="text" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="go">
+  ${ui.err?`<div class="err">${esc(ui.err)}</div>`:''}
+  <div style="height:12px"></div><button class="btn" data-act="join" ${ui.busy?'disabled':''}>입장하기</button>
+  <p class="sub" style="margin-top:12px">참석 명단에 있는 본명으로만 입장할 수 있어요. 닉네임은 안 돼요.</p></div>`;
+}
+function vHome(){
+  const me=S.me, pe=S.people||[];
+  let t='';
+  t+=`<div class="card hero"><p class="sub">2026 예바 송년회</p><h1>${esc(me.name)}님, 반가워요</h1>
+    <p style="margin-top:6px">내 자리는 <b>${me.t}번 테이블</b>이에요. <button data-act="tab" data-tab="seat" style="color:#F6E9C8;text-decoration:underline;font-weight:700">자리 보기</button></p></div>`;
+  if(me.director){
+    t+=`<div class="card"><h2>원장님 안내</h2><p class="sub">원장님은 경품 추첨 번호 없이 메시지와 게임에 함께해 주세요.</p></div>`;
+  }else if(me.ticket){
+    t+=`<div class="card ticket"><p class="sub" style="color:#7A5A14;font-weight:700">나의 행운번호</p><div class="num">${me.ticket}</div><p class="sub">추첨에서 이 번호가 불리면 당첨이에요</p></div>`;
+  }else{
+    t+=`<div class="card lock"><div style="font-size:34px">🔒</div><h2>행운번호가 아직 없어요</h2><p class="sub">아래에서 메시지를 한 통 쓰면 번호가 바로 발급돼요.</p></div>`;
+  }
+  const mine=(S.draws||[]).filter(d=>d.wid===me.id);
+  if(mine.length) t+=`<div class="card" style="border-color:var(--gold)"><h2>🎁 내 당첨 내역</h2>${mine.map(d=>`<p><b>${esc(d.name)}</b></p>`).join('')}</div>`;
+  // 메시지 작성
+  if(S.released){
+    t+=`<div class="card"><h2>메시지가 전달됐어요</h2><p class="sub">받은 메시지는 메시지 탭에서 볼 수 있어요.</p><button class="btn" data-act="tab" data-tab="inbox">메시지 보러 가기</button></div>`;
+  }else{
+    const depts=[...new Set(pe.map(p=>p.dept))];
+    t+=`<div class="card"><h2>${me.wrote?'메시지 더 쓰기':'메시지 쓰기'}</h2>
+    <div class="seg"><button data-act="to" data-to="other" class="${ui.to==='other'?'on':''}">고마웠던 사람에게</button><button data-act="to" data-to="self" class="${ui.to==='self'?'on':''}">수고한 나에게</button></div>
+    ${ui.to==='other'?`<label for="rcp">받는 사람</label><select id="rcp"><option value="">선택해 주세요</option>${depts.map(d=>`<optgroup label="${esc(d)}">${pe.filter(p=>p.dept===d&&p.id!==me.id).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>`:''}
+    <label for="body">${ui.to==='other'?'한 해 동안 고마웠던 마음을 전해 보세요':'올 한 해 수고한 나에게 한마디'}</label>
+    <textarea id="body" maxlength="500" placeholder="${ui.to==='other'?'예: 바쁠 때마다 먼저 도와줘서 정말 고마웠어요.':'예: 올해도 잘 버텼다. 내년엔 조금 더 쉬어 가자.'}"></textarea>
+    ${ui.err?`<div class="err">${esc(ui.err)}</div>`:''}${ui.okmsg?`<div class="ok">${esc(ui.okmsg)}</div>`:''}
+    <div style="height:10px"></div><button class="btn" data-act="write" ${ui.busy?'disabled':''}>${ui.to==='other'?'메시지 보내기':'나에게 남기기'}</button>
+    <p class="sub" style="margin-top:10px">${ui.to==='other'?'이름이 함께 전달돼요. ':''}메시지는 행사가 끝날 때 한꺼번에 열려요.</p></div>`;
+    if((S.sent||[]).length) t+=`<div class="card"><h2>내가 쓴 메시지 ${S.sent.length}개</h2>${S.sent.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="from">${m.to?esc(m.to)+'님에게':'나에게'}</div><div class="msg">${esc(m.body)}</div></div>`).join('')}</div>`;
+  }
+  return t;
+}
+function seatHtml(p,me){
+  if(!p) return `<div class="seat empty">빈자리</div>`;
+  return `<div class="seat ${p.id===me.id?'me':''} ${p.t===1&&p.id!==me.id?'vip':''}">${esc(p.name)}<small>${esc(p.dept)}</small></div>`;
+}
+function mapHtml(pe,me,pickable){
+  let t='<div class="dir">▲ 안쪽</div><div class="map">';
+  for(let n=1;n<=11;n++){
+    const m=pe.filter(p=>p.t===n).sort((a,b)=>a.s-b.s), by=s=>m.find(p=>p.s===s);
+    t+=`<div class="tb ${me&&me.t===n?'mine':''}"><div class="side">${seatHtml(by(1),me||{})}${seatHtml(by(2),me||{})}</div><div class="mid">${n}</div><div class="side">${seatHtml(by(3),me||{})}${seatHtml(by(4),me||{})}</div></div>`;
+  }
+  return t+'</div><div class="dir">▼ 입구 쪽</div>';
+}
+function vSeat(){
+  const me=S.me;
+  return `<h1>자리 배치</h1><p class="sub">${esc(me.name)}님은 <b style="color:var(--green)">${me.t}번 테이블</b>이에요. 초록색이 내 자리예요.</p><div style="height:8px"></div>${mapHtml(S.people||[],me)}`;
+}
+function vGame(){
+  const rd=S.round, me=S.me;
+  if(!rd) return `<h1>게임</h1><div class="card lock"><div style="font-size:34px">🎮</div><h2>곧 게임이 시작돼요</h2><p class="sub">진행자가 시작하면 이 화면이 자동으로 열려요.</p></div>`;
+  let t=`<h1>${esc(rd.label)}</h1>`;
+  const open=rd.status==='open', res=rd.result||{};
+  if(rd.game==='nunchi'){
+    if(open&&rd.mine==null){
+      t+=`<p class="sub">1~41 중 숫자 하나를 고르세요. <b>아무와도 겹치지 않은 가장 높은 숫자</b>가 우승!</p>
+      <div class="card"><div class="grid41">${Array.from({length:41},(_,i)=>`<button data-act="pick" data-v="${i+1}" class="${ui.pick===i+1?'on':''}">${i+1}</button>`).join('')}</div>
+      ${ui.err?`<div class="err">${esc(ui.err)}</div>`:''}<div style="height:12px"></div>
+      <button class="btn" data-act="submitpick" ${ui.pick&&!ui.busy?'':'disabled'}>${ui.pick?ui.pick+' 제출하기':'숫자를 골라 주세요'}</button>
+      <p class="sub" style="margin-top:8px">제출하면 바꿀 수 없어요.</p></div>`;
+    }else if(open){
+      t+=`<div class="card" style="text-align:center"><p class="sub">내가 고른 숫자</p><div class="big">${rd.mine}</div><p class="sub">제출 완료! 결과를 기다려 주세요 · 현재 ${rd.count}명 제출</p></div>`;
+    }else{
+      t+=res.winner?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승</p><div class="big" style="color:var(--green)">${esc(res.winner.name)}</div><p>겹치지 않은 가장 높은 숫자 <b>${res.winner.v}</b></p></div>`
+        :`<div class="card lock"><h2>우승자 없음</h2><p class="sub">모든 숫자가 겹쳤어요. 다시 한 판!</p></div>`;
+      if(rd.mine!=null) t+=`<p class="sub" style="text-align:center">내 숫자는 <b>${rd.mine}</b></p>`;
+      t+=`<div class="card"><h2>전체 선택 결과</h2><table><tr><th>숫자</th><th>고른 사람</th></tr>${(res.picks||[]).map(p=>`<tr class="${res.winner&&res.winner.v===p.v?'me':''}"><td class="n">${p.v}</td><td>${p.names.map(esc).join(', ')} ${p.c>1?'<span class="pill r">겹침</span>':''}</td></tr>`).join('')}</table></div>`;
+    }
+  }else if(rd.game==='stop'){
+    const tg=rd.target_ms, st=ui.stop&&ui.stop.rid===rd.id?ui.stop:null;
+    if(open&&rd.mine==null){
+      const running=st&&st.phase==='run', pending=st&&st.phase==='done';
+      t+=`<p class="sub">시작을 누르고, 정확히 <b>${tg/1000}초</b>라고 생각될 때 멈추세요. 시간은 3초 뒤에 가려져요. 기회는 한 번!</p>
+      <div class="card" style="text-align:center"><p class="sub">목표</p><div class="big" style="font-size:40px">${sec(tg)}초</div>
+      <div class="big" id="clock">${pending?sec(st.ms):'0.00'}</div>
+      ${pending?`<p class="sub">기록을 보내는 중…</p><button class="btn line" data-act="resend">다시 보내기</button>`
+        :`<button class="stopbtn ${running?'run':''}" data-act="${running?'stop':'start'}">${running?'STOP':'START'}</button>`}
+      ${ui.err?`<div class="err">${esc(ui.err)}</div>`:''}</div>`;
+    }else if(open){
+      const d=rd.mine-tg;
+      t+=`<div class="card" style="text-align:center"><p class="sub">내 기록 (목표 ${tg/1000}초)</p><div class="big">${sec(rd.mine)}</div><p><span class="pill ${Math.abs(d)<300?'g':'y'}">${d>=0?'+':''}${sec(d)}초</span></p><p class="sub" style="margin-top:8px">결과를 기다려 주세요 · 현재 ${rd.count}명 완료</p></div>`;
+    }else{
+      const rk=res.ranking||[], w=res.winner, my=rk.findIndex(r=>r.id===me.id);
+      t+=w?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승 · 목표 ${tg/1000}초</p><div class="big" style="color:var(--green)">${esc(w.name)}</div><p>기록 <b>${sec(w.ms)}초</b> (오차 ${sec(w.diff)}초)</p></div>`
+        :`<div class="card lock"><h2>기록이 없어요</h2></div>`;
+      if(my>=0) t+=`<p class="sub" style="text-align:center">내 순위 <b>${my+1}위</b> · ${sec(rk[my].ms)}초</p>`;
+      t+=`<div class="card"><h2>순위</h2><table><tr><th>순위</th><th>이름</th><th>기록</th><th>오차</th></tr>${rk.map((r,i)=>`<tr class="${r.id===me.id?'me':''}"><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${sec(r.ms)}</td><td>${sec(r.diff)}</td></tr>`).join('')}</table></div>`;
+    }
+  }else{ // rps
+    if(open){
+      if(rd.mine!=null) t+=`<div class="card" style="text-align:center"><p class="sub">내가 낸 것</p><div class="big">${RPS[rd.mine][0]}</div><p class="sub">AI가 고르는 중… · ${rd.count}/${rd.alive}명 제출</p></div>`;
+      else if(me.alive) t+=`<p class="sub">AI를 <b>이겨야</b> 살아남아요. 비기거나 지면 탈락! (도전자 ${rd.alive}명)</p>
+        <div class="card"><div class="rps">${RPS.map((r,i)=>`<button data-act="rps" data-v="${i}" class="${ui.rps===i?'on':''}">${r[0]}<span>${r[1]}</span></button>`).join('')}</div>
+        ${ui.err?`<div class="err">${esc(ui.err)}</div>`:''}<div style="height:12px"></div>
+        <button class="btn" data-act="submitrps" ${ui.rps!=null&&!ui.busy?'':'disabled'}>${ui.rps!=null?RPS[ui.rps][1]+' 내기':'하나를 골라 주세요'}</button></div>`;
+      else t+=`<div class="card lock"><div style="font-size:34px">👀</div><h2>관전 중</h2><p class="sub">남은 도전자 ${rd.alive}명이 AI와 대결하고 있어요.</p></div>`;
+    }else{
+      t+=`<div class="card" style="text-align:center"><p class="sub">AI가 낸 것</p><div class="big" style="font-size:72px">${RPS[res.ai][0]}</div><p><b>${RPS[res.ai][1]}</b></p></div>`;
+      if(rd.mine!=null){
+        const o=res.void?'이번 판은 무효! 다시 도전하세요':me.alive?'이겼어요! 생존 🎉':(rd.mine===res.ai?'비겼어요… 탈락':'졌어요… 탈락');
+        t+=`<div class="${res.void||me.alive?'ok':'err'}" style="text-align:center;font-size:16px;font-weight:700">내가 낸 ${RPS[rd.mine][0]} → ${o}</div>`;
+      }
+      if(res.winner) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">최종 우승</p><div class="big" style="color:var(--green)">${esc(res.winner.name)}</div><p>AI를 이긴 단 한 사람!</p></div>`;
+      else if(res.void) t+=`<div class="card lock"><h2>아무도 못 이겼어요</h2><p class="sub">같은 도전자 ${(res.survivors||[]).length}명이 다시 대결해요.</p></div>`;
+      else t+=`<div class="card"><h2>생존자 ${(res.survivors||[]).length}명</h2><p>${(res.survivors||[]).map(esc).join(', ')}</p><p class="sub">곧 다음 판이 시작돼요.</p></div>`;
+    }
+  }
+  return t;
+}
+function vDraw(){
+  const me=S.me, draws=S.draws||[], rv=ui.reveal, rolling=rv&&Date.now()-rv.t0<ROLL_MS;
+  let t=`<h1>경품 추첨</h1><p class="sub">${me.ticket?`내 행운번호는 <b style="color:var(--green)">${me.ticket}번</b>`:me.director?'원장님은 추첨 대상이 아니에요':'메시지를 써야 번호가 발급돼요'} · 남은 경품 ${S.left.main}개</p>`;
+  if(rolling){
+    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}${rv.items.length>1?` · ${rv.items.length}명`:''}</p><div class="big roll" id="rollnum" style="font-size:88px;color:var(--green)">?</div><p class="sub">두구두구두구…</p></div>`;
+  }else if(rv){
+    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}</p>`+
+      (rv.items.length===1?`<div class="big" style="font-size:88px;color:var(--green)">${rv.items[0].ticket}</div><p style="font-size:20px;font-weight:800">${esc(rv.items[0].winner)}</p>`
+        :`<table style="font-size:17px">${rv.items.map(d=>`<tr class="${d.wid===me.id?'me':''}"><td class="n" style="font-size:24px;color:var(--green)">${d.ticket}</td><td><b>${esc(d.winner)}</b></td></tr>`).join('')}</table>`)+`</div>`;
+  }else if(!draws.length){
+    t+=`<div class="card lock"><div style="font-size:34px">🎁</div><h2>곧 추첨이 시작돼요</h2><p class="sub">번호가 뽑히면 이 화면에 바로 떠요.</p></div>`;
+  }
+  const shown=rolling?draws.filter(d=>!rv.items.some(x=>x.seq===d.seq)):draws;
+  if(shown.length) t+=`<div class="card"><h2>당첨자 ${shown.length}명</h2><table><tr><th>번호</th><th>이름</th><th>경품</th></tr>${shown.map(d=>`<tr class="${d.wid===me.id?'me':''}"><td class="n">${d.ticket}</td><td>${esc(d.winner)}</td><td>${esc(d.name)}</td></tr>`).join('')}</table></div>`;
+  return t;
+}
+function vInbox(){
+  if(!S.released) return `<h1>메시지함</h1><div class="card lock"><div style="font-size:34px">💌</div><h2>행사 마지막에 열려요</h2><p class="sub">동료들이 보낸 메시지와 내가 나에게 쓴 메시지가 한꺼번에 도착해요.</p></div>`;
+  const ib=S.inbox||[], got=ib.filter(m=>!m.self), self=ib.filter(m=>m.self);
+  let t=`<h1>메시지함</h1><p class="sub">받은 메시지 ${got.length}통${self.length?` · 나에게 쓴 메시지 ${self.length}통`:''}</p>`;
+  if(!ib.length) t+=`<div class="card lock"><p>도착한 메시지가 아직 없어요.</p><p class="sub">올 한 해 정말 수고 많으셨어요!</p></div>`;
+  t+=got.map(m=>`<div class="card"><div class="from">💌 ${esc(m.from)}님이</div><div class="msg">${esc(m.body)}</div></div>`).join('');
+  t+=self.map(m=>`<div class="card" style="background:var(--goldbg);border-color:var(--gold)"><div class="from">✍️ 내가 나에게</div><div class="msg">${esc(m.body)}</div></div>`).join('');
+  return t;
+}
+function navHtml(){
+  const rd=S.round, gdot=rd&&rd.status==='open'&&rd.mine==null&&(rd.game!=='rps'||S.me.alive);
+  const tabs=[['home','🏠','홈'],['seat','🪑','자리'],['game','🎮','게임',gdot],['draw','🎁','추첨'],['inbox','💌','메시지',S.released]];
+  return tabs.map(([k,ic,l,dot])=>`<button data-act="tab" data-tab="${k}" class="${ui.tab===k?'on':''}"><span class="ic">${ic}</span>${l}${dot&&ui.tab!==k?'<span class="dot"></span>':''}</button>`).join('');
+}
+function render(){
+  if(ADMIN()){renderAdmin();return}
+  if(!token||!S){$('nav').hidden=true;paint(token?'<div class="card">불러오는 중…</div>':vLogin());return}
+  $('nav').hidden=false;$('navin').innerHTML=navHtml();
+  paint({home:vHome,seat:vSeat,game:vGame,draw:vDraw,inbox:vInbox}[ui.tab]());
+}
+// 스톱워치·추첨 숫자 애니메이션
+function tick(){
+  const st=ui.stop;
+  if(st&&st.phase==='run'){const el=$('clock');if(el){const ms=performance.now()-st.t0;el.textContent=ms<STOP_SHOW_MS?sec(ms):'??.??'}}
+  const rn=$('rollnum');if(rn&&Math.random()<.35) rn.textContent=1+Math.floor(Math.random()*37);
+  requestAnimationFrame(tick);
+}
+async function sendStop(){
+  const st=ui.stop;if(!st||st.phase!=='done')return;
+  try{const r=await rpc('play',{p_token:token,p_round:st.rid,p_value:st.ms});
+    if(r.error){ui.err=r.error;ui.stop=null}else{ui.err=''} await sync();}
+  catch(e){ui.err='전송에 실패했어요. 다시 보내기를 눌러 주세요.';render()}
+}
+async function act(a,d){
+  ui.err='';ui.okmsg='';
+  if(a==='tab'){ui.tab=d.tab;if(d.tab!=='draw')ui.reveal=null;window.scrollTo(0,0)}
+  else if(a==='closewin'){$('overlay').innerHTML=''}
+  else if(a==='to'){ui.to=d.to}
+  else if(a==='join'){
+    const nm=$('nm').value.trim();if(!nm){ui.err='이름을 입력해 주세요.';render();return}
+    ui.busy=true;render();
+    try{const r=await rpc('join',{p_name:nm,p_device:deviceId()});
+      if(r.error)ui.err=r.error;else{token=r.token;store.set('p26_token',token);needFull=true;ui.busy=false;await sync();return}}
+    catch(e){ui.err='연결에 실패했어요. 잠시 후 다시 시도해 주세요.'}
+    ui.busy=false;
+  }
+  else if(a==='write'){
+    const body=$('body').value.trim(), to=ui.to==='other'?parseInt($('rcp').value||'0',10):null;
+    if(ui.to==='other'&&!to){ui.err='받는 사람을 선택해 주세요.';render();return}
+    if(body.length<5){ui.err='5자 이상 적어 주세요.';render();return}
+    ui.busy=true;render();
+    try{const had=S.me.ticket;const r=await rpc('write',{p_token:token,p_to:to,p_body:body});
+      if(r.error)ui.err=r.error;else{$('body').value='';if($('rcp'))$('rcp').value='';needFull=true;
+        ui.okmsg=(!had&&r.ticket)?`메시지가 저장됐어요. 행운번호 ${r.ticket}번이 발급됐어요!`:'메시지가 저장됐어요.';ui.busy=false;await sync();if(!had&&r.ticket)window.scrollTo(0,0);return}}
+    catch(e){ui.err='저장에 실패했어요. 다시 눌러 주세요.'}
+    ui.busy=false;
+  }
+  else if(a==='pick'){ui.pick=parseInt(d.v,10)}
+  else if(a==='rps'){ui.rps=parseInt(d.v,10)}
+  else if(a==='submitpick'||a==='submitrps'){
+    const v=a==='submitpick'?ui.pick:ui.rps;ui.busy=true;render();
+    try{const r=await rpc('play',{p_token:token,p_round:S.round.id,p_value:v});if(r.error)ui.err=r.error;ui.busy=false;await sync();return}
+    catch(e){ui.err='전송에 실패했어요. 다시 눌러 주세요.'}
+    ui.busy=false;
+  }
+  else if(a==='start'){ui.stop={rid:S.round.id,phase:'run',t0:performance.now()}}
+  else if(a==='stop'){const st=ui.stop;if(!st||performance.now()-st.t0<400)return;st.ms=Math.round((performance.now()-st.t0)*10)/10;st.phase='done';render();sendStop();return}
+  else if(a==='resend'){sendStop();return}
+  render();
+}
+
+/* ===== 관리자 화면 ===== */
+let A=null, apw=(()=>{try{return sessionStorage.getItem('p26_admin')}catch(e){return null}})(), au={tab:'status',err:'',setup:false,busy:false,only:false};
+async function adm(action,arg,quiet){
+  if(!quiet) au.err='';
+  try{
+    const r=await rpc('admin',{p_pw:apw||'',p_action:action,p_arg:arg||{}});netState(true);
+    if(r.need_setup){au.setup=true;A=null}
+    else if(r.error==='auth'){const had=apw;apw=null;A=null;au.setup=false;if(had)au.err='비밀번호가 맞지 않아요.';try{sessionStorage.removeItem('p26_admin')}catch(e){}}
+    else if(r.error){au.err=r.error}
+    else{A=r;au.setup=false}
+  }catch(e){netState(false)}
+  renderAdmin();
+}
+function renderAdmin(){
+  $('nav').hidden=true;
+  if(!A){
+    paint(`<div style="padding-top:6vh;text-align:center"><div style="font-size:44px">🎤</div><h1>진행자 화면</h1></div><div class="card">
+    ${au.setup?`<p class="sub">처음 한 번만 진행자 비밀번호를 정해 주세요. (4자 이상)</p><label for="apw">새 비밀번호</label><input id="apw" type="password" autocomplete="new-password"><label for="apw2">한 번 더</label><input id="apw2" type="password" autocomplete="new-password">`
+      :`<label for="apw" style="margin-top:0">진행자 비밀번호</label><input id="apw" type="password" autocomplete="current-password">`}
+    ${au.err?`<div class="err">${esc(au.err)}</div>`:''}<div style="height:12px"></div>
+    <button class="btn" data-adm="${au.setup?'setpw':'login'}">${au.setup?'비밀번호 정하기':'들어가기'}</button>
+    <p style="text-align:center;margin-top:14px"><a href="#" style="color:var(--sub)">참가자 화면으로</a></p></div>`);
+    return;
+  }
+  const pe=A.people, staff=pe.filter(p=>!p.director), rd=A.round, pz=A.prizes;
+  let t=`<div class="row" style="align-items:center"><h1 style="flex:2">🎤 진행자</h1><a href="#" class="btn sm line" style="flex:1">참가자 화면</a></div>
+  <div class="atabs">${[['status','현황'],['game','게임'],['draw','추첨'],['etc','메시지·설정']].map(([k,l])=>`<button data-adm="atab" data-tab="${k}" class="${au.tab===k?'on':''}">${l}</button>`).join('')}</div>
+  ${au.err?`<div class="err">${esc(au.err)}</div>`:''}`;
+  if(au.tab==='status'){
+    const list=au.only?pe.filter(p=>!p.joined||!p.wrote):pe;
+    t+=`<div class="kpi"><div><b>${pe.filter(p=>p.joined).length}/41</b><span>입장</span></div><div><b>${pe.filter(p=>p.wrote).length}/41</b><span>메시지 작성</span></div><div><b>${staff.filter(p=>p.ticket).length}/37</b><span>번호 발급</span></div></div>
+    <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0;flex:2">참석자</h2><button class="btn sm line" data-adm="only">${au.only?'전체 보기':'미완료만 보기'}</button></div>
+    <table><tr><th>이름</th><th>입장</th><th>메시지</th><th>번호</th><th></th></tr>${list.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="sub" style="font-size:12px">${esc(p.dept)} · ${p.t}번</span></td>
+      <td>${p.joined?'<span class="pill g">입장</span>':'<span class="pill r">미입장</span>'}</td><td class="n">${p.wrote||'-'}</td><td class="n">${p.director?'<span class="pill">원장</span>':p.ticket||'-'}</td>
+      <td style="text-align:right">${p.joined?`<button class="btn sm line" data-adm="resetdev" data-id="${p.id}" data-name="${esc(p.name)}">기기 초기화</button>`:''}${!p.director&&!p.ticket?` <button class="btn sm gold" data-adm="issue" data-id="${p.id}" data-name="${esc(p.name)}">번호 발급</button>`:''}</td></tr>`).join('')}</table>
+    <p class="sub" style="margin-top:8px">기기 초기화: 폰을 바꿨거나 다른 사람이 이름을 잘못 입력했을 때 다시 입장할 수 있게 해 줘요.</p></div>`;
+  }else if(au.tab==='game'){
+    const open=rd&&rd.status==='open', joined=pe.filter(p=>p.joined);
+    if(open){
+      const pool=rd.game==='rps'?pe.filter(p=>p.alive):joined, wait=pool.filter(p=>!rd.done.includes(p.id));
+      t+=`<div class="card" style="border-color:var(--green)"><span class="pill g">진행 중</span><h2 style="margin-top:6px">${esc(rd.label)}</h2>
+      <div class="big">${rd.done.length}<span style="font-size:24px;color:var(--sub)"> / ${pool.length}명 제출</span></div>
+      ${wait.length?`<p class="sub">아직: ${wait.map(p=>esc(p.name)).join(', ')}</p>`:'<p class="ok">모두 제출했어요!</p>'}
+      <button class="btn red" data-adm="close">마감하고 결과 공개</button></div>`;
+    }else{
+      const nN=A.rounds.filter(r=>r.game==='nunchi').length, res=rd&&rd.result;
+      if(rd&&res){
+        const w=res.winner;
+        t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rd.label)} 결과</p><div class="big" style="font-size:40px;color:var(--green)">${w?esc(w.name):(res.void?'무효 (전원 탈락)':rd.game==='rps'?`생존 ${res.survivors.length}명`:'우승자 없음')}</div>
+        ${rd.game==='nunchi'&&w?`<p>숫자 ${w.v}</p>`:''}${rd.game==='stop'&&w?`<p>${sec(w.ms)}초 (오차 ${sec(w.diff)}초)</p>`:''}${rd.game==='rps'?`<p>AI: ${RPS[res.ai][0]} ${RPS[res.ai][1]}${!w&&!res.void?' · '+res.survivors.map(esc).join(', '):''}</p>`:''}</div>`;
+      }
+      const rpsOn=rd&&rd.game==='rps'&&res&&!res.winner, alive=pe.filter(p=>p.alive).length;
+      t+=`<div class="card"><h2>① 숫자 눈치게임</h2><p class="sub">1~41 중 겹치지 않은 가장 높은 숫자가 우승</p><button class="btn" data-adm="open" data-game="nunchi" data-label="숫자 눈치게임 ${nN+1}회차">${nN+1}회차 시작</button></div>
+      <div class="card"><h2>② 초를 맞춰라</h2><p class="sub">목표 시간에 가장 가깝게 멈춘 사람이 우승</p><div class="row">${[12,22,26].map(s=>`<button class="btn" data-adm="open" data-game="stop" data-ms="${s*1000}" data-label="초를 맞춰라 · ${s}초">${s}초</button>`).join('')}</div></div>
+      <div class="card"><h2>③ AI를 이겨라 가위바위보</h2><p class="sub">AI를 이긴 사람만 생존, 1명 남을 때까지 반복</p>
+      ${rpsOn?`<button class="btn" data-adm="open" data-game="rps" data-label="AI를 이겨라 · 도전자 ${alive}명">다음 판 시작 (도전자 ${alive}명)</button><div style="height:8px"></div><button class="btn line" data-adm="open" data-game="rps" data-fresh="1" data-label="AI를 이겨라 · 전원 도전">처음부터 새로 시작</button>`
+        :`<button class="btn" data-adm="open" data-game="rps" data-fresh="1" data-label="AI를 이겨라 · 전원 도전">새 게임 시작 (입장한 ${joined.length}명)</button>`}</div>`;
+    }
+    if(A.rounds.length) t+=`<div class="card"><h2>진행 기록</h2><table>${A.rounds.slice().reverse().map(r=>`<tr><td>${esc(r.label)}</td><td style="text-align:right">${r.status==='open'?'<span class="pill g">진행 중</span>':r.winner?`<b>${esc(r.winner)}</b>`:r.void?'무효':r.game==='rps'?'진행':'우승자 없음'}</td></tr>`).join('')}</table></div>`;
+  }else if(au.tab==='draw'){
+    const main=pz.filter(p=>p.kind==='main'), left=main.filter(p=>!p.winner), next=left.length?left[left.length-1]:null;
+    const same=next?left.filter(p=>p.name===next.name).length:0, last=pz.filter(p=>p.seq).sort((a,b)=>b.seq-a.seq)[0];
+    const bonus=pz.filter(p=>p.kind==='bonus'), bleft=bonus.filter(p=>!p.winner).length, noTicket=staff.filter(p=>!p.ticket);
+    if(noTicket.length) t+=`<div class="err">번호가 없는 직원 ${noTicket.length}명: ${noTicket.map(p=>esc(p.name)).join(', ')} — 이대로 추첨하면 경품이 남아요.</div>`;
+    if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${last.no}번 경품 ${esc(last.name)}</p><div class="big" style="font-size:88px;color:var(--green)">${last.ticket}</div><p style="font-size:20px;font-weight:800">${esc(last.winner)}</p>
+      <div class="row" style="margin-top:10px"><button class="btn sm line" data-adm="redraw">자리에 없음 → 다시 뽑기</button><button class="btn sm line" data-adm="undo">이 추첨 취소</button></div></div>`;
+    t+=`<div class="card"><h2>정식 경품 (${37-left.length}/37 완료)</h2>
+      ${next?`<p>다음: <b>${next.no}번 · ${esc(next.name)}</b> <span class="sub">(같은 상품 ${same}개 남음)</span></p>
+      <button class="btn" data-adm="drawnext">다음 번호 뽑기</button>${same>1?`<div style="height:8px"></div><button class="btn line" data-adm="drawgroup" data-n="${same}" data-name="${esc(next.name)}">${esc(next.name)} ${same}개 한 번에 뽑기</button>`:''}`
+      :'<p class="ok">정식 경품 추첨이 모두 끝났어요.</p>'}</div>
+    <div class="card"><h2>칫솔 1박스 (${3-bleft}/3 완료)</h2><p class="sub">번호를 가진 전원 중에서 다시 뽑아요. 정식 경품과 중복 당첨 가능.</p>${bleft?`<button class="btn gold" data-adm="drawbonus">칫솔 당첨자 뽑기</button>`:'<p class="ok">칫솔 추첨이 끝났어요.</p>'}</div>
+    <div class="card"><h2>게임 상품 (38~42번)</h2><p class="sub">스벅 기프티콘 4만원 5개 · 게임 우승자에게 직접 전달</p></div>
+    <div class="card"><h2>전체 경품표</h2><table><tr><th>경품</th><th>상품</th><th>번호</th><th>당첨자</th></tr>${pz.filter(p=>p.kind!=='game').map(p=>`<tr><td class="n">${p.no}</td><td>${esc(p.name)}</td><td class="n">${p.winner?p.ticket:''}</td><td>${p.winner?`<b>${esc(p.winner)}</b>`:''}</td></tr>`).join('')}</table></div>`;
+  }else{
+    const opts=pe.map(p=>`<option value="${p.id}">${p.t}번 · ${esc(p.name)} (${esc(p.dept)})</option>`).join('');
+    t+=`<div class="card"><h2>💌 메시지 전달</h2><p>지금까지 쌓인 메시지 <b>${A.msg_count}통</b></p>
+      ${A.released?`<p class="ok">전달 완료! 모두의 메시지함이 열렸어요.</p><button class="btn sm line" data-adm="unrelease">다시 잠그기</button>`:`<p class="sub">누르면 모든 참석자의 메시지함이 한꺼번에 열리고, 더 이상 새 메시지를 쓸 수 없어요.</p><button class="btn gold" data-adm="release">메시지 일괄 전달하기</button>`}</div>
+    <div class="card"><h2>🪑 자리 바꾸기</h2><p class="sub">두 사람의 자리를 서로 바꿔요.</p><label for="sa">첫 번째</label><select id="sa">${opts}</select><label for="sb">두 번째</label><select id="sb">${opts}</select><div style="height:10px"></div><button class="btn line" data-adm="swap">자리 바꾸기</button></div>
+    <div class="card"><h2>자리 배치도</h2>${mapHtml(pe,null)}</div>
+    <div class="card" style="border-color:var(--red)"><h2 style="color:var(--red)">전체 초기화</h2><p class="sub">리허설이 끝난 뒤 한 번만 누르세요. 입장 기록·메시지·번호·게임·추첨 결과가 모두 지워지고, 자리 배치와 비밀번호는 유지돼요.</p><label for="rst">확인을 위해 RESET 이라고 입력</label><input id="rst" type="text" autocomplete="off"><div style="height:10px"></div><button class="btn red" data-adm="resetall">전체 초기화</button></div>`;
+  }
+  paint(t);
+}
+async function admAct(a,d){
+  if(a==='atab'){au.tab=d.tab;au.err='';renderAdmin();window.scrollTo(0,0);return}
+  if(a==='only'){au.only=!au.only;renderAdmin();return}
+  if(au.busy)return;au.busy=true;
+  try{
+    if(a==='login'){apw=$('apw').value;try{sessionStorage.setItem('p26_admin',apw)}catch(e){} await adm('view')}
+    else if(a==='setpw'){const p=$('apw').value;if(p.length<4||p!==$('apw2').value){au.err='4자 이상, 두 칸에 똑같이 입력해 주세요.';renderAdmin()}else{apw=p;try{sessionStorage.setItem('p26_admin',apw)}catch(e){} await adm('set_pw')}}
+    else if(a==='open') await adm('open_round',{game:d.game,label:d.label,target_ms:d.ms?+d.ms:null,fresh:d.fresh==='1'});
+    else if(a==='close') await adm('close_round');
+    else if(a==='drawnext') await adm('draw_next');
+    else if(a==='drawgroup'){if(confirm(`${d.name} ${d.n}개를 한 번에 뽑을까요?`)) await adm('draw_group')}
+    else if(a==='drawbonus') await adm('draw_bonus');
+    else if(a==='redraw'){if(confirm('방금 당첨자를 빼고 같은 경품을 다시 뽑을까요?')) await adm('redraw_last')}
+    else if(a==='undo'){if(confirm('방금 추첨을 취소할까요?')) await adm('undo_last')}
+    else if(a==='release'){if(confirm('메시지를 지금 모두에게 전달할까요? 이후에는 새 메시지를 쓸 수 없어요.')) await adm('release',{on:true})}
+    else if(a==='unrelease') await adm('release',{on:false});
+    else if(a==='resetdev'){if(confirm(`${d.name}님의 기기를 초기화할까요? 그분은 이름을 다시 입력해야 해요.`)) await adm('reset_device',{id:+d.id})}
+    else if(a==='issue'){if(confirm(`${d.name}님에게 행운번호를 수동으로 발급할까요?`)) await adm('issue_ticket',{id:+d.id})}
+    else if(a==='swap') await adm('swap',{a:+$('sa').value,b:+$('sb').value});
+    else if(a==='resetall'){if($('rst').value.trim()!=='RESET'){au.err='RESET 을 정확히 입력해 주세요.';renderAdmin()}else if(confirm('정말 전체 초기화할까요? 되돌릴 수 없어요.')){await adm('reset_all',{confirm:'RESET'});$('rst')&&($('rst').value='')}}
+  }finally{au.busy=false}
+}
+
+/* ===== 이벤트·루프 ===== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-adm]');if(!b)return;
+  if(b.dataset.adm) admAct(b.dataset.adm,b.dataset); else act(b.dataset.act,b.dataset);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')act('join',{});if(e.key==='Enter'&&(e.target.id==='apw'&&!au.setup))admAct('login',{})});
+window.addEventListener('hashchange',()=>{lastHtml='';if(ADMIN()){renderAdmin();adm('view',null,true)}else{needFull=true;render();sync()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loop(true)});
+let timer=null;
+async function loop(now){
+  clearTimeout(timer);
+  if(!document.hidden){
+    if(ADMIN()){if(apw&&A&&!au.busy)await adm('view',null,true)}
+    else await sync();
+  }
+  const fast=S&&(S.view!=='lobby'||(S.round&&S.round.status==='open'));
+  timer=setTimeout(loop,ADMIN()?2000:fast?1300:2500);
+}
+render();
+if(ADMIN())adm('view',null,true);
+loop();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
