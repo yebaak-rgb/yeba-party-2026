@@ -7,7 +7,7 @@
 <title>2026 예바 송년회</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#F5EFE3;--card:#FFFDF8;--ink:#1C2A23;--sub:#6B766F;--line:#E4DAC6;--green:#1F4D3A;--green2:#2E6B52;--gold:#B8892B;--goldbg:#F6E9C8;--red:#B5453A;--redbg:#F8E1DD}
+:root{--bg:#FBF4F2;--card:#FFFDF8;--ink:#2A1F24;--sub:#7A6E72;--line:#EFDFDD;--pink:#D63B74;--pink2:#B92C60;--gold:#B8892B;--goldbg:#F6E9C8;--red:#C2410C;--redbg:#FDE8D8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}
@@ -18,17 +18,17 @@ h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
 p{margin:0 0 8px}
 .sub{color:var(--sub);font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.hero{background:var(--green);color:#fff;border:0}
-.hero .sub{color:#CFE0D6}
+.hero{background:var(--pink);color:#fff;border:0}
+.hero .sub{color:#FBD9E5}
 .ticket{background:var(--goldbg);border:2px dashed var(--gold);text-align:center}
-.ticket .num{font-size:72px;font-weight:800;line-height:1;color:var(--green);font-variant-numeric:tabular-nums;margin:6px 0}
+.ticket .num{font-size:72px;font-weight:800;line-height:1;color:var(--pink);font-variant-numeric:tabular-nums;margin:6px 0}
 .lock{text-align:center;border-style:dashed}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:16px;text-align:center}
-.btn:active{background:var(--green2)}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.btn:active{background:var(--pink2)}
 .btn[disabled]{opacity:.45}
 .btn.gold{background:var(--gold)}
-.btn.line{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.line{background:transparent;color:var(--pink);border:1.5px solid var(--pink)}
 .btn.red{background:var(--red)}
 .btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
 td .btn.sm{padding:6px 8px;font-size:12px;white-space:nowrap;margin:2px 0}
@@ -36,20 +36,20 @@ td .btn.sm{padding:6px 8px;font-size:12px;white-space:nowrap;margin:2px 0}
 .row>*{flex:1}
 input[type=text],input[type=password],textarea,select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink)}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
-.seg{display:flex;background:#EBE3D2;border-radius:12px;padding:4px;gap:4px}
+.seg{display:flex;background:#F3E6E3;border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;padding:10px 6px;border-radius:9px;font-weight:600;font-size:15px;color:var(--sub)}
-.seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button.on{background:#fff;color:var(--pink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .err{background:var(--redbg);color:var(--red);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
-.ok{background:#DDEDE3;color:var(--green);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
-.pill{display:inline-block;white-space:nowrap;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#EBE3D2;color:var(--sub)}
-.pill.g{background:#DDEDE3;color:var(--green)}.pill.y{background:var(--goldbg);color:#7A5A14}.pill.r{background:var(--redbg);color:var(--red)}
+.ok{background:#FCE3EC;color:var(--pink);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.pill{display:inline-block;white-space:nowrap;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#F3E6E3;color:var(--sub)}
+.pill.g{background:#FCE3EC;color:var(--pink)}.pill.y{background:var(--goldbg);color:#7A5A14}.pill.r{background:var(--redbg);color:var(--red)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav .in{display:flex;width:100%;max-width:480px}
 nav button{flex:1;padding:10px 0 12px;font-size:12px;font-weight:600;color:var(--sub);position:relative}
 nav button .ic{display:block;font-size:20px;line-height:1.3}
-nav button.on{color:var(--green)}
+nav button.on{color:var(--pink)}
 nav button .dot{position:absolute;top:8px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--red)}
 .net{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;font-size:13px;padding:4px;z-index:9}
 /* seat map */
@@ -59,29 +59,29 @@ nav button .dot{position:absolute;top:8px;left:calc(50% + 10px);width:8px;height
 .tb .side{display:flex;flex-direction:column;gap:6px}
 .seat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:14px;font-weight:600;min-height:36px;text-align:center}
 .seat small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
-.seat.me{background:var(--green);color:#fff;border-color:var(--green)}.seat.me small{color:#CFE0D6}
+.seat.me{background:var(--pink);color:#fff;border-color:var(--pink)}.seat.me small{color:#FBD9E5}
 .seat.vip{background:var(--goldbg);border-color:var(--gold)}
 .seat.empty{border-style:dashed;background:transparent;color:var(--sub);font-weight:400}
-.tb.mine .mid{background:var(--green);color:#fff}
+.tb.mine .mid{background:var(--pink);color:#fff}
 .dir{text-align:center;font-size:12px;color:var(--sub);padding:2px}
 /* game */
 .grid41{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .grid41 button{aspect-ratio:1;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:16px}
-.grid41 button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid41 button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
 .big{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:10px 0}
-.stopbtn{width:200px;height:200px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;background:var(--green);box-shadow:0 6px 0 #143527}
-.stopbtn.run{background:var(--red);box-shadow:0 6px 0 #7E2C24}
-.stopbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #143527}
+.stopbtn{width:200px;height:200px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;background:var(--pink);box-shadow:0 6px 0 #9C2250}
+.stopbtn.run{background:var(--red);box-shadow:0 6px 0 #8A2E08}
+.stopbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9C2250}
 .rps{display:flex;gap:10px}
 .rps button{flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 0;font-size:44px}
 .rps button span{display:block;font-size:14px;font-weight:700;margin-top:4px}
-.rps button.on{border-color:var(--green);background:#DDEDE3}
+.rps button.on{border-color:var(--pink);background:#FCE3EC}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:12px;color:var(--sub);font-weight:600}
 td.n{font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
-tr.me td{background:#DDEDE3;font-weight:700}
-.win{position:fixed;inset:0;background:rgba(20,35,28,.92);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+tr.me td{background:#FCE3EC;font-weight:700}
+.win{position:fixed;inset:0;background:rgba(74,16,40,.93);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
 .win .box{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .win .em{font-size:80px}
 @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
@@ -90,8 +90,8 @@ tr.me td{background:#DDEDE3;font-weight:700}
 .msg{white-space:pre-wrap;word-break:break-word}
 .from{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px}
 .atabs{display:flex;gap:6px;margin:10px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
-.atabs button{flex:1;padding:9px 4px;border-radius:10px;background:#EBE3D2;font-weight:700;font-size:14px;color:var(--sub)}
-.atabs button.on{background:var(--green);color:#fff}
+.atabs button{flex:1;padding:9px 4px;border-radius:10px;background:#F3E6E3;font-weight:700;font-size:14px;color:var(--sub)}
+.atabs button.on{background:var(--pink);color:#fff}
 .kpi{display:flex;gap:8px}.kpi div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--sub)}
@@ -181,7 +181,7 @@ function showWin(items){
   try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}
   $('overlay').innerHTML=`<div class="win" data-act="closewin"><div class="box"><div class="em">🎉</div>
     <h1 style="font-size:34px">당첨!</h1><p style="font-size:20px;margin-top:10px">${items.map(d=>`<b>${esc(d.name)}</b>`).join('<br>')}</p>
-    <p class="sub" style="color:#CFE0D6;margin-top:18px">행운번호 ${S.me.ticket}번 · ${esc(S.me.name)}님<br>앞으로 나와서 받아 가세요!</p>
+    <p class="sub" style="color:#FBD9E5;margin-top:18px">행운번호 ${S.me.ticket}번 · ${esc(S.me.name)}님<br>앞으로 나와서 받아 가세요!</p>
     <p style="margin-top:24px;font-size:14px;opacity:.7">화면을 누르면 닫혀요</p></div></div>`;
 }
 
@@ -239,7 +239,7 @@ function mapHtml(pe,me,pickable){
 }
 function vSeat(){
   const me=S.me;
-  return `<h1>자리 배치</h1><p class="sub">${esc(me.name)}님은 <b style="color:var(--green)">${me.t}번 테이블</b>이에요. 초록색이 내 자리예요.</p><div style="height:8px"></div>${mapHtml(S.people||[],me)}`;
+  return `<h1>자리 배치</h1><p class="sub">${esc(me.name)}님은 <b style="color:var(--pink)">${me.t}번 테이블</b>이에요. 핑크색이 내 자리예요.</p><div style="height:8px"></div>${mapHtml(S.people||[],me)}`;
 }
 function vGame(){
   const rd=S.round, me=S.me;
@@ -256,7 +256,7 @@ function vGame(){
     }else if(open){
       t+=`<div class="card" style="text-align:center"><p class="sub">내가 고른 숫자</p><div class="big">${rd.mine}</div><p class="sub">제출 완료! 결과를 기다려 주세요 · 현재 ${rd.count}명 제출</p></div>`;
     }else{
-      t+=res.winner?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승</p><div class="big" style="color:var(--green)">${esc(res.winner.name)}</div><p>겹치지 않은 가장 높은 숫자 <b>${res.winner.v}</b></p></div>`
+      t+=res.winner?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승</p><div class="big" style="color:var(--pink)">${esc(res.winner.name)}</div><p>겹치지 않은 가장 높은 숫자 <b>${res.winner.v}</b></p></div>`
         :`<div class="card lock"><h2>우승자 없음</h2><p class="sub">모든 숫자가 겹쳤어요. 다시 한 판!</p></div>`;
       if(rd.mine!=null) t+=`<p class="sub" style="text-align:center">내 숫자는 <b>${rd.mine}</b></p>`;
       t+=`<div class="card"><h2>전체 선택 결과</h2><table><tr><th>숫자</th><th>고른 사람</th></tr>${(res.picks||[]).map(p=>`<tr class="${res.winner&&res.winner.v===p.v?'me':''}"><td class="n">${p.v}</td><td>${p.names.map(esc).join(', ')} ${p.c>1?'<span class="pill r">겹침</span>':''}</td></tr>`).join('')}</table></div>`;
@@ -276,7 +276,7 @@ function vGame(){
       t+=`<div class="card" style="text-align:center"><p class="sub">내 기록 (목표 ${tg/1000}초)</p><div class="big">${sec(rd.mine)}</div><p><span class="pill ${Math.abs(d)<300?'g':'y'}">${d>=0?'+':''}${sec(d)}초</span></p><p class="sub" style="margin-top:8px">결과를 기다려 주세요 · 현재 ${rd.count}명 완료</p></div>`;
     }else{
       const rk=res.ranking||[], w=res.winner, my=rk.findIndex(r=>r.id===me.id);
-      t+=w?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승 · 목표 ${tg/1000}초</p><div class="big" style="color:var(--green)">${esc(w.name)}</div><p>기록 <b>${sec(w.ms)}초</b> (오차 ${sec(w.diff)}초)</p></div>`
+      t+=w?`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">우승 · 목표 ${tg/1000}초</p><div class="big" style="color:var(--pink)">${esc(w.name)}</div><p>기록 <b>${sec(w.ms)}초</b> (오차 ${sec(w.diff)}초)</p></div>`
         :`<div class="card lock"><h2>기록이 없어요</h2></div>`;
       if(my>=0) t+=`<p class="sub" style="text-align:center">내 순위 <b>${my+1}위</b> · ${sec(rk[my].ms)}초</p>`;
       t+=`<div class="card"><h2>순위</h2><table><tr><th>순위</th><th>이름</th><th>기록</th><th>오차</th></tr>${rk.map((r,i)=>`<tr class="${r.id===me.id?'me':''}"><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${sec(r.ms)}</td><td>${sec(r.diff)}</td></tr>`).join('')}</table></div>`;
@@ -295,7 +295,7 @@ function vGame(){
         const o=res.void?'이번 판은 무효! 다시 도전하세요':me.alive?'이겼어요! 생존 🎉':(rd.mine===res.ai?'비겼어요… 탈락':'졌어요… 탈락');
         t+=`<div class="${res.void||me.alive?'ok':'err'}" style="text-align:center;font-size:16px;font-weight:700">내가 낸 ${RPS[rd.mine][0]} → ${o}</div>`;
       }
-      if(res.winner) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">최종 우승</p><div class="big" style="color:var(--green)">${esc(res.winner.name)}</div><p>AI를 이긴 단 한 사람!</p></div>`;
+      if(res.winner) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">최종 우승</p><div class="big" style="color:var(--pink)">${esc(res.winner.name)}</div><p>AI를 이긴 단 한 사람!</p></div>`;
       else if(res.void) t+=`<div class="card lock"><h2>아무도 못 이겼어요</h2><p class="sub">같은 도전자 ${(res.survivors||[]).length}명이 다시 대결해요.</p></div>`;
       else t+=`<div class="card"><h2>생존자 ${(res.survivors||[]).length}명</h2><p>${(res.survivors||[]).map(esc).join(', ')}</p><p class="sub">곧 다음 판이 시작돼요.</p></div>`;
     }
@@ -304,13 +304,13 @@ function vGame(){
 }
 function vDraw(){
   const me=S.me, draws=S.draws||[], rv=ui.reveal, rolling=rv&&Date.now()-rv.t0<ROLL_MS;
-  let t=`<h1>경품 추첨</h1><p class="sub">${me.ticket?`내 행운번호는 <b style="color:var(--green)">${me.ticket}번</b>`:me.director?'원장님은 추첨 대상이 아니에요':'메시지를 써야 번호가 발급돼요'} · 남은 경품 ${S.left.main}개</p>`;
+  let t=`<h1>경품 추첨</h1><p class="sub">${me.ticket?`내 행운번호는 <b style="color:var(--pink)">${me.ticket}번</b>`:me.director?'원장님은 추첨 대상이 아니에요':'메시지를 써야 번호가 발급돼요'} · 남은 경품 ${S.left.main}개</p>`;
   if(rolling){
-    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}${rv.items.length>1?` · ${rv.items.length}명`:''}</p><div class="big roll" id="rollnum" style="font-size:88px;color:var(--green)">?</div><p class="sub">두구두구두구…</p></div>`;
+    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}${rv.items.length>1?` · ${rv.items.length}명`:''}</p><div class="big roll" id="rollnum" style="font-size:88px;color:var(--pink)">?</div><p class="sub">두구두구두구…</p></div>`;
   }else if(rv){
     t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}</p>`+
-      (rv.items.length===1?`<div class="big" style="font-size:88px;color:var(--green)">${rv.items[0].ticket}</div><p style="font-size:20px;font-weight:800">${esc(rv.items[0].winner)}</p>`
-        :`<table style="font-size:17px">${rv.items.map(d=>`<tr class="${d.wid===me.id?'me':''}"><td class="n" style="font-size:24px;color:var(--green)">${d.ticket}</td><td><b>${esc(d.winner)}</b></td></tr>`).join('')}</table>`)+`</div>`;
+      (rv.items.length===1?`<div class="big" style="font-size:88px;color:var(--pink)">${rv.items[0].ticket}</div><p style="font-size:20px;font-weight:800">${esc(rv.items[0].winner)}</p>`
+        :`<table style="font-size:17px">${rv.items.map(d=>`<tr class="${d.wid===me.id?'me':''}"><td class="n" style="font-size:24px;color:var(--pink)">${d.ticket}</td><td><b>${esc(d.winner)}</b></td></tr>`).join('')}</table>`)+`</div>`;
   }else if(!draws.length){
     t+=`<div class="card lock"><div style="font-size:34px">🎁</div><h2>곧 추첨이 시작돼요</h2><p class="sub">번호가 뽑히면 이 화면에 바로 떠요.</p></div>`;
   }
@@ -429,7 +429,7 @@ function renderAdmin(){
     const open=rd&&rd.status==='open', joined=pe.filter(p=>p.joined);
     if(open){
       const pool=rd.game==='rps'?pe.filter(p=>p.alive):joined, wait=pool.filter(p=>!rd.done.includes(p.id));
-      t+=`<div class="card" style="border-color:var(--green)"><span class="pill g">진행 중</span><h2 style="margin-top:6px">${esc(rd.label)}</h2>
+      t+=`<div class="card" style="border-color:var(--pink)"><span class="pill g">진행 중</span><h2 style="margin-top:6px">${esc(rd.label)}</h2>
       <div class="big">${rd.done.length}<span style="font-size:24px;color:var(--sub)"> / ${pool.length}명 제출</span></div>
       ${wait.length?`<p class="sub">아직: ${wait.map(p=>esc(p.name)).join(', ')}</p>`:'<p class="ok">모두 제출했어요!</p>'}
       <button class="btn red" data-adm="close">마감하고 결과 공개</button></div>`;
@@ -437,7 +437,7 @@ function renderAdmin(){
       const nN=A.rounds.filter(r=>r.game==='nunchi').length, res=rd&&rd.result;
       if(rd&&res){
         const w=res.winner;
-        t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rd.label)} 결과</p><div class="big" style="font-size:40px;color:var(--green)">${w?esc(w.name):(res.void?'무효 (전원 탈락)':rd.game==='rps'?`생존 ${res.survivors.length}명`:'우승자 없음')}</div>
+        t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rd.label)} 결과</p><div class="big" style="font-size:40px;color:var(--pink)">${w?esc(w.name):(res.void?'무효 (전원 탈락)':rd.game==='rps'?`생존 ${res.survivors.length}명`:'우승자 없음')}</div>
         ${rd.game==='nunchi'&&w?`<p>숫자 ${w.v}</p>`:''}${rd.game==='stop'&&w?`<p>${sec(w.ms)}초 (오차 ${sec(w.diff)}초)</p>`:''}${rd.game==='rps'?`<p>AI: ${RPS[res.ai][0]} ${RPS[res.ai][1]}${!w&&!res.void?' · '+res.survivors.map(esc).join(', '):''}</p>`:''}</div>`;
       }
       const rpsOn=rd&&rd.game==='rps'&&res&&!res.winner, alive=pe.filter(p=>p.alive).length;
@@ -453,7 +453,7 @@ function renderAdmin(){
     const same=next?left.filter(p=>p.name===next.name).length:0, last=pz.filter(p=>p.seq).sort((a,b)=>b.seq-a.seq)[0];
     const bonus=pz.filter(p=>p.kind==='bonus'), bleft=bonus.filter(p=>!p.winner).length, noTicket=staff.filter(p=>!p.ticket);
     if(noTicket.length) t+=`<div class="err">번호가 없는 직원 ${noTicket.length}명: ${noTicket.map(p=>esc(p.name)).join(', ')} — 이대로 추첨하면 경품이 남아요.</div>`;
-    if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${last.no}번 경품 ${esc(last.name)}</p><div class="big" style="font-size:88px;color:var(--green)">${last.ticket}</div><p style="font-size:20px;font-weight:800">${esc(last.winner)}</p>
+    if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${last.no}번 경품 ${esc(last.name)}</p><div class="big" style="font-size:88px;color:var(--pink)">${last.ticket}</div><p style="font-size:20px;font-weight:800">${esc(last.winner)}</p>
       <div class="row" style="margin-top:10px"><button class="btn sm line" data-adm="redraw">자리에 없음 → 다시 뽑기</button><button class="btn sm line" data-adm="undo">이 추첨 취소</button></div></div>`;
     t+=`<div class="card"><h2>정식 경품 (${37-left.length}/37 완료)</h2>
       ${next?`<p>다음: <b>${next.no}번 · ${esc(next.name)}</b> <span class="sub">(같은 상품 ${same}개 남음)</span></p>
