@@ -518,7 +518,7 @@ function renderAdmin(){
   ${au.err?`<div class="err">${esc(au.err)}</div>`:''}`;
   if(au.tab==='status'){
     const list=au.only?pe.filter(p=>!p.joined||!p.wrote):pe;
-    t+=`<div class="kpi"><div><b>${pe.filter(p=>p.joined).length}/41</b><span>입장</span></div><div><b>${pe.filter(p=>p.wrote).length}/41</b><span>메시지 작성</span></div><div><b>${staff.filter(p=>p.ticket).length}/37</b><span>번호 발급</span></div></div>
+    t+=`<div class="kpi"><div><b>${pe.filter(p=>p.joined).length}/${pe.length}</b><span>입장</span></div><div><b>${pe.filter(p=>p.wrote).length}/${pe.length}</b><span>메시지 작성</span></div><div><b>${staff.filter(p=>p.ticket).length}/${staff.length}</b><span>번호 발급</span></div></div>
     <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0;flex:2">참석자</h2><button class="btn sm line" data-adm="only">${au.only?'전체 보기':'미완료만 보기'}</button></div>
     <table><tr><th>이름</th><th>입장</th><th>메시지</th><th>번호</th><th></th></tr>${list.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="sub" style="font-size:12px">${esc(p.dept)} · ${p.t}번</span></td>
       <td>${p.joined?'<span class="pill g">입장</span>':'<span class="pill r">미입장</span>'}</td><td class="n">${p.wrote||'-'}</td><td class="n">${p.director?'<span class="pill">원장</span>':p.ticket||'-'}</td>
@@ -556,13 +556,13 @@ function renderAdmin(){
     if(last&&rolling) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(last.name)} 추첨 중</p>${machineHtml()}<p class="sub">모두의 폰에서 공이 굴러가고 있어요…</p></div>`;
     else if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${esc(last.name)}</p><div class="ball"><span>${last.ticket}</span></div><p style="font-size:22px;font-weight:800">${esc(last.winner)}</p>
       <div class="row" style="margin-top:10px"><button class="btn sm line" data-adm="redraw">자리에 없음 → 다시 뽑기</button><button class="btn sm line" data-adm="undo">이 추첨 취소</button></div></div>`;
-    t+=`<div class="card"><h2>정식 경품 (${37-left.length}/37 완료)</h2>
+    t+=`<div class="card"><h2>정식 경품 (${main.length-left.length}/${main.length} 완료)</h2>
       ${next?`<p>다음: <b>${next.no}번 · ${esc(next.name)}</b> <span class="sub">(같은 상품 ${same}개 남음)</span></p>
       <button class="btn" data-adm="drawnext">다음 번호 뽑기</button>${same>1?`<div style="height:8px"></div><button class="btn line" data-adm="drawgroup" data-n="${same}" data-name="${esc(next.name)}">${esc(next.name)} ${same}개 한 번에 뽑기</button>`:''}`
       :'<p class="ok">정식 경품 추첨이 모두 끝났어요.</p>'}</div>
     <div class="card"><h2>칫솔 1박스 (${3-bleft}/3 완료)</h2><p class="sub">번호를 가진 전원 중에서 다시 뽑아요. 정식 경품과 중복 당첨 가능.</p>${bleft?`<button class="btn gold" data-adm="drawbonus">칫솔 당첨자 뽑기</button>`:'<p class="ok">칫솔 추첨이 끝났어요.</p>'}</div>
     ${bag.length?`<div class="card"><h2>스타벅스 프리퀀시 가방 (${bag.length-gleft}/${bag.length} 완료)</h2><p class="sub">번호를 가진 전원 중에서 다시 뽑아요. 다른 경품과 중복 당첨 가능.</p>${gleft?`<button class="btn gold" data-adm="drawbag">가방 당첨자 뽑기</button>`:'<p class="ok">가방 추첨이 끝났어요.</p>'}</div>`:''}
-    <div class="card"><h2>게임 상품 (38~42번)</h2><p class="sub">스벅 기프티콘 4만원 5개 · 게임 우승자에게 직접 전달</p></div>
+    <div class="card"><h2>게임 상품 ${pz.filter(p=>p.kind==='game').length}개</h2><p class="sub">스벅 기프티콘 4만원 · 게임 우승자 6명(눈치 2, 초 맞추기 3, 가위바위보 1)에게 직접 전달</p></div>
     <div class="card"><h2>전체 경품표</h2><table><tr><th>경품</th><th>상품</th><th>번호</th><th>당첨자</th></tr>${pz.filter(p=>p.kind!=='game').map(p=>`<tr><td class="n">${p.no}</td><td>${esc(p.name)}</td><td class="n">${p.winner?p.ticket:''}</td><td>${p.winner?`<b>${esc(p.winner)}</b>`:''}</td></tr>`).join('')}</table></div>`;
   }else{
     const opts=pe.map(p=>`<option value="${p.id}">${p.t}번 · ${esc(p.name)} (${esc(p.dept)})</option>`).join('');
