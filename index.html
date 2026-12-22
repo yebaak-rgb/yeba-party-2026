@@ -95,6 +95,13 @@ tr.me td{background:#FCE3EC;font-weight:700}
 .kpi{display:flex;gap:8px}.kpi div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--sub)}
+.lotto{display:block;width:100%;max-width:300px;margin:0 auto}
+.lotto .mix circle{animation:mix 1s ease-in-out infinite alternate}
+.lotto .mix circle:nth-child(2n){animation-duration:.7s;animation-direction:alternate-reverse}
+.lotto .mix circle:nth-child(3n){animation-duration:.55s}
+.lotto .mix circle:nth-child(5n){animation-duration:.85s;animation-direction:alternate-reverse}
+@keyframes mix{0%{transform:translate(-14px,10px)}35%{transform:translate(12px,-22px)}70%{transform:translate(-8px,-6px)}100%{transform:translate(16px,14px)}}
+.ball{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;background:radial-gradient(circle at 32% 28%,#FF8DB4,var(--pink) 55%,#9C2250);box-shadow:0 8px 0 rgba(156,34,80,.25);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -110,7 +117,7 @@ const SUPA='https://pqjbsagecbhbcbignbcq.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxamJzYWdlY2JoYmNiaWduYmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MTAyNjksImV4cCI6MjA5NzQ4NjI2OX0.crtI1lZfJZajlarS5QOYmmVQtglq5bt20d6-ZpZ_GHk';
 const RPS=[['✌️','가위'],['✊','바위'],['🖐️','보']];
 const STOP_SHOW_MS=3000;   // 스톱 게임에서 시간이 보이는 구간
-const ROLL_MS=2600;        // 추첨 두구두구 시간
+const ROLL_MS=6200;        // 추첨 공 뽑기 연출 시간
 
 /* ===== 공통 ===== */
 const $=id=>document.getElementById(id);
@@ -302,14 +309,27 @@ function vGame(){
   }
   return t;
 }
+function machineHtml(){
+  const cols=['#F7B7CE','#F6E9C8','#FBD9E5','#E8C36A','#F3A1BF','#FFF','#F9CBDC','#E9D7A6'];
+  const pos=[[120,70],[175,60],[150,100],[110,110],[190,105],[140,50],[165,130],[125,135]];
+  return `<svg class="lotto" viewBox="0 0 300 380" aria-label="공 뽑기">
+    <path id="lpath" d="M150,168 L150,192 Q150,206 134,210 L74,226 Q50,233 68,246 L228,284 Q252,291 232,302 L150,326 L150,338" fill="none" stroke="#EAD3D8" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150,168 L150,192 Q150,206 134,210 L74,226 Q50,233 68,246 L228,284 Q252,291 232,302 L150,326 L150,338" fill="none" stroke="#FFF7F9" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="92" r="80" fill="#FFF7F9" stroke="#D63B74" stroke-width="5"/>
+    <g class="mix">${pos.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="15" fill="${cols[i]}" stroke="#D9A9B9" stroke-width="1.5"/>`).join('')}</g>
+    <path d="M96,150 Q150,186 204,150" fill="none" stroke="#D63B74" stroke-width="5" stroke-linecap="round"/>
+    <rect x="108" y="352" width="84" height="12" rx="6" fill="#D63B74"/>
+    <g id="lball" opacity="0"><circle r="15" fill="#D63B74" stroke="#9C2250" stroke-width="2"/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">?</text></g>
+  </svg>`;
+}
 function vDraw(){
   const me=S.me, draws=S.draws||[], rv=ui.reveal, rolling=rv&&Date.now()-rv.t0<ROLL_MS;
   let t=`<h1>경품 추첨</h1><p class="sub">${me.ticket?`내 행운번호는 <b style="color:var(--pink)">${me.ticket}번</b>`:me.director?'원장님은 추첨 대상이 아니에요':'메시지를 써야 번호가 발급돼요'} · 남은 경품 ${S.left.main}개</p>`;
   if(rolling){
-    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}${rv.items.length>1?` · ${rv.items.length}명`:''}</p><div class="big roll" id="rollnum" style="font-size:88px;color:var(--pink)">?</div><p class="sub">두구두구두구…</p></div>`;
+    t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}${rv.items.length>1?` · ${rv.items.length}명`:''}</p>${machineHtml()}<p class="sub">어떤 공이 나올까요…</p></div>`;
   }else if(rv){
     t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(rv.items[0].name)}</p>`+
-      (rv.items.length===1?`<div class="big" style="font-size:88px;color:var(--pink)">${rv.items[0].ticket}</div><p style="font-size:20px;font-weight:800">${esc(rv.items[0].winner)}</p>`
+      (rv.items.length===1?`<div class="ball">${rv.items[0].ticket}</div><p style="font-size:22px;font-weight:800">${esc(rv.items[0].winner)}</p>`
         :`<table style="font-size:17px">${rv.items.map(d=>`<tr class="${d.wid===me.id?'me':''}"><td class="n" style="font-size:24px;color:var(--pink)">${d.ticket}</td><td><b>${esc(d.winner)}</b></td></tr>`).join('')}</table>`)+`</div>`;
   }else if(!draws.length){
     t+=`<div class="card lock"><div style="font-size:34px">🎁</div><h2>곧 추첨이 시작돼요</h2><p class="sub">번호가 뽑히면 이 화면에 바로 떠요.</p></div>`;
@@ -342,7 +362,13 @@ function render(){
 function tick(){
   const st=ui.stop;
   if(st&&st.phase==='run'){const el=$('clock');if(el){const ms=performance.now()-st.t0;el.textContent=ms<STOP_SHOW_MS?sec(ms):'??.??'}}
-  const rn=$('rollnum');if(rn&&Math.random()<.35) rn.textContent=1+Math.floor(Math.random()*37);
+  const lb=$('lball'),lp=$('lpath'),rv=ADMIN()?au.reveal:ui.reveal;
+  if(lb&&lp&&rv){
+    const t=(Date.now()-rv.t0)/ROLL_MS;let u=Math.min(1,Math.max(0,(t-.3)/.62));u=u*u*(3-2*u);
+    const pt=lp.getPointAtLength(lp.getTotalLength()*u);
+    lb.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+') rotate('+(u*1260).toFixed(0)+')');
+    lb.setAttribute('opacity',t<.3?0:1);
+  }
   requestAnimationFrame(tick);
 }
 async function sendStop(){
@@ -390,6 +416,7 @@ async function act(a,d){
 }
 
 /* ===== 관리자 화면 ===== */
+let aSeq=null;
 let A=null, apw=(()=>{try{return sessionStorage.getItem('p26_admin')}catch(e){return null}})(), au={tab:'status',err:'',setup:false,busy:false,only:false};
 async function adm(action,arg,quiet){
   if(!quiet) au.err='';
@@ -398,7 +425,10 @@ async function adm(action,arg,quiet){
     if(r.need_setup){au.setup=true;A=null}
     else if(r.error==='auth'){const had=apw;apw=null;A=null;au.setup=false;if(had)au.err='비밀번호가 맞지 않아요.';try{sessionStorage.removeItem('p26_admin')}catch(e){}}
     else if(r.error){au.err=r.error}
-    else{A=r;au.setup=false}
+    else{A=r;au.setup=false;
+      const mx=r.prizes.reduce((m,p)=>Math.max(m,p.seq||0),0);
+      if(aSeq!==null&&mx>aSeq&&/^(draw|redraw)/.test(action)){au.reveal={t0:Date.now()};setTimeout(renderAdmin,ROLL_MS+50)}
+      aSeq=mx}
   }catch(e){netState(false)}
   renderAdmin();
 }
@@ -453,13 +483,16 @@ function renderAdmin(){
     const same=next?left.filter(p=>p.name===next.name).length:0, last=pz.filter(p=>p.seq).sort((a,b)=>b.seq-a.seq)[0];
     const bonus=pz.filter(p=>p.kind==='bonus'), bleft=bonus.filter(p=>!p.winner).length, noTicket=staff.filter(p=>!p.ticket);
     if(noTicket.length) t+=`<div class="err">번호가 없는 직원 ${noTicket.length}명: ${noTicket.map(p=>esc(p.name)).join(', ')} — 이대로 추첨하면 경품이 남아요.</div>`;
-    if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${last.no}번 경품 ${esc(last.name)}</p><div class="big" style="font-size:88px;color:var(--pink)">${last.ticket}</div><p style="font-size:20px;font-weight:800">${esc(last.winner)}</p>
+    const rolling=au.reveal&&Date.now()-au.reveal.t0<ROLL_MS, bag=pz.filter(p=>p.kind==='bag'), gleft=bag.filter(p=>!p.winner).length;
+    if(last&&rolling) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">${esc(last.name)} 추첨 중</p>${machineHtml()}<p class="sub">모두의 폰에서 공이 굴러가고 있어요…</p></div>`;
+    else if(last) t+=`<div class="card ticket"><p class="sub" style="font-weight:700;color:#7A5A14">방금 뽑힌 번호 · ${esc(last.name)}</p><div class="ball">${last.ticket}</div><p style="font-size:22px;font-weight:800">${esc(last.winner)}</p>
       <div class="row" style="margin-top:10px"><button class="btn sm line" data-adm="redraw">자리에 없음 → 다시 뽑기</button><button class="btn sm line" data-adm="undo">이 추첨 취소</button></div></div>`;
     t+=`<div class="card"><h2>정식 경품 (${37-left.length}/37 완료)</h2>
       ${next?`<p>다음: <b>${next.no}번 · ${esc(next.name)}</b> <span class="sub">(같은 상품 ${same}개 남음)</span></p>
       <button class="btn" data-adm="drawnext">다음 번호 뽑기</button>${same>1?`<div style="height:8px"></div><button class="btn line" data-adm="drawgroup" data-n="${same}" data-name="${esc(next.name)}">${esc(next.name)} ${same}개 한 번에 뽑기</button>`:''}`
       :'<p class="ok">정식 경품 추첨이 모두 끝났어요.</p>'}</div>
     <div class="card"><h2>칫솔 1박스 (${3-bleft}/3 완료)</h2><p class="sub">번호를 가진 전원 중에서 다시 뽑아요. 정식 경품과 중복 당첨 가능.</p>${bleft?`<button class="btn gold" data-adm="drawbonus">칫솔 당첨자 뽑기</button>`:'<p class="ok">칫솔 추첨이 끝났어요.</p>'}</div>
+    ${bag.length?`<div class="card"><h2>스타벅스 프리퀀시 가방 (${bag.length-gleft}/${bag.length} 완료)</h2><p class="sub">번호를 가진 전원 중에서 다시 뽑아요. 다른 경품과 중복 당첨 가능.</p>${gleft?`<button class="btn gold" data-adm="drawbag">가방 당첨자 뽑기</button>`:'<p class="ok">가방 추첨이 끝났어요.</p>'}</div>`:''}
     <div class="card"><h2>게임 상품 (38~42번)</h2><p class="sub">스벅 기프티콘 4만원 5개 · 게임 우승자에게 직접 전달</p></div>
     <div class="card"><h2>전체 경품표</h2><table><tr><th>경품</th><th>상품</th><th>번호</th><th>당첨자</th></tr>${pz.filter(p=>p.kind!=='game').map(p=>`<tr><td class="n">${p.no}</td><td>${esc(p.name)}</td><td class="n">${p.winner?p.ticket:''}</td><td>${p.winner?`<b>${esc(p.winner)}</b>`:''}</td></tr>`).join('')}</table></div>`;
   }else{
@@ -484,6 +517,7 @@ async function admAct(a,d){
     else if(a==='drawnext') await adm('draw_next');
     else if(a==='drawgroup'){if(confirm(`${d.name} ${d.n}개를 한 번에 뽑을까요?`)) await adm('draw_group')}
     else if(a==='drawbonus') await adm('draw_bonus');
+    else if(a==='drawbag') await adm('draw_bonus',{kind:'bag'});
     else if(a==='redraw'){if(confirm('방금 당첨자를 빼고 같은 경품을 다시 뽑을까요?')) await adm('redraw_last')}
     else if(a==='undo'){if(confirm('방금 추첨을 취소할까요?')) await adm('undo_last')}
     else if(a==='release'){if(confirm('메시지를 지금 모두에게 전달할까요? 이후에는 새 메시지를 쓸 수 없어요.')) await adm('release',{on:true})}
